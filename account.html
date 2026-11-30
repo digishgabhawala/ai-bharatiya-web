@@ -84,6 +84,49 @@
 
           <div id="worker-keys-table" class="table-wrap"></div>
           <p id="worker-keys-empty" class="panel-intro" hidden>No worker keys yet.</p>
+
+          <section id="worker-history" class="worker-history" aria-labelledby="worker-history-title">
+            <h3 id="worker-history-title">Tasks your machines ran</h3>
+            <p class="panel-intro">The last 90 days: which kind of task, on which machine, and when. The tasks' contents are never shown here.</p>
+            <div id="worker-history-table" class="table-wrap"></div>
+            <p id="worker-history-empty" class="panel-intro" hidden>Your machines have not run any tasks yet.</p>
+          </section>
+        </section>
+
+        <section id="worker-groups" class="panel" aria-labelledby="worker-groups-title" hidden>
+          <h2 id="worker-groups-title">Worker groups</h2>
+          <p class="panel-intro">A group is a few friends who let each other's machines run their tasks. Nothing is shared when you join: you choose, per group, whether its machines may run your tasks and whether your machines may run its tasks.</p>
+          <p id="worker-groups-placement" class="panel-intro" hidden>Groups are ready, but the site owner has not switched group sharing on yet. Until then, your tasks run only on the owner's machines.</p>
+          <p id="worker-groups-alert" class="alert" role="alert" hidden></p>
+
+          <section id="new-invite" class="new-key" aria-labelledby="new-invite-title" hidden>
+            <h3 id="new-invite-title">Invite code</h3>
+            <p class="new-key-note">Send this code to one friend. It works once, for 7 days, and won't be shown again.</p>
+            <div class="copy-row">
+              <code id="new-invite-value" class="key-value"></code>
+              <button id="copy-invite" class="button button-quiet button-small" type="button">Copy code</button>
+              <button id="new-invite-done" class="button button-primary button-small" type="button">Done</button>
+            </div>
+            <p id="invite-status" class="new-key-hint" role="status" aria-live="polite"></p>
+          </section>
+
+          <div id="worker-groups-list" class="group-list"></div>
+          <p id="worker-groups-empty" class="panel-intro" hidden>You are not in any group.</p>
+
+          <form id="group-create-form" class="key-form">
+            <div class="key-form-field">
+              <label for="group-name">New group</label>
+              <input id="group-name" name="name" type="text" required maxlength="60" autocomplete="off" placeholder="e.g. College friends" />
+            </div>
+            <button id="group-create" class="button button-primary" type="submit">Start group</button>
+          </form>
+          <form id="group-join-form" class="key-form">
+            <div class="key-form-field">
+              <label for="group-code">Code from a friend</label>
+              <input id="group-code" name="code" type="text" required minlength="8" maxlength="100" autocomplete="off" placeholder="tqg_…" />
+            </div>
+            <button id="group-join" class="button button-quiet" type="submit">Join group</button>
+          </form>
         </section>
       </div>
     </main>

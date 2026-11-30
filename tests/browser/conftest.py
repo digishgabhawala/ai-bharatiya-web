@@ -37,6 +37,8 @@ def mock_platform(page, me=None, users=None, calls=None):
         _json(route, users or [])
     page.route("**/api/platform/users**", users_route)
     page.route(f"{SUPABASE}/**", lambda r: _json(r, {}))
+    # The account page's worker groups and task history; tests that care register their own.
+    page.route("**/api/queue/worker-groups**", lambda r: _json(r, {"placement": "groups", "groups": []}))
     return calls
 
 

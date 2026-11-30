@@ -1,4 +1,5 @@
 import { el, getSession, goToLogin, loadMe, renderAccountNav } from '/assets/js/platform.js'
+import { startWorkerGroups, startWorkerHistory } from '/assets/js/worker-groups.js'
 import { startWorkerKeys } from '/assets/js/worker-keys.js'
 
 const MESSAGES = {
@@ -38,7 +39,10 @@ async function start() {
   list.replaceChildren(...mine.map((app) => el('li', {}, el('a', { href: app.href }, app.name))))
   apps.hidden = mine.length === 0
 
-  if (me.status === 'approved') await startWorkerKeys()
+  if (me.status === 'approved') {
+    await startWorkerKeys()
+    await Promise.all([startWorkerHistory(), startWorkerGroups()])
+  }
 }
 
 start().catch(() => {

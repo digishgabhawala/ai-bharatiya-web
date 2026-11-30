@@ -1086,8 +1086,56 @@ button.button:disabled {
   color: var(--color-text-muted);
 }
 
-#worker-keys-alert {
+#worker-keys-alert,
+#worker-groups-alert {
   margin-bottom: var(--space-4);
+}
+
+.worker-history {
+  margin-top: var(--space-6);
+}
+
+.group-list {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.group-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.group-card h3 {
+  margin: 0;
+}
+
+.group-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.group-members {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.group-members li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.group-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 
 .key-form {
