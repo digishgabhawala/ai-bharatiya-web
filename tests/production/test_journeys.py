@@ -86,6 +86,8 @@ def ctx():
     state["ids"] = [a["id"] for a in state["accounts"].values()]
     state["tasks_before"] = {r[0] for r in _db("select id::text from public.tasks")}
     state["admin_token"] = _token(os.environ["E2E_LOGIN_EMAIL"], os.environ["E2E_LOGIN_PASSWORD"])
+    # The admin's own posts change over time; the check is that the tests add none.
+    state["admin_posts_before"] = len(_api("GET", "/api/linkedin/posts", state["admin_token"]).json())
     try:
         yield state
     finally:
@@ -179,8 +181,8 @@ def test_approved_user_onboarding_and_profile(ctx, page: Page):
     expect(textarea).to_be_visible(timeout=20_000)
     textarea.fill("I am an end-to-end test account. I write short, plain posts about testing.")
     page.get_by_role("button", name="Save profile").click()
-    expect(page.get_by_role("button", name="Save profile")).to_be_enabled(timeout=20_000)
-    page.wait_for_timeout(1_000)
+    # A first profile save continues to Character Studio (LinkedIn, 2026-11-02).
+    page.wait_for_url(re.compile(r"/linkedin.*#characters"), timeout=20_000)
     rows = _db("select 1 from linkedin.writer_profiles where owner_id = %s", (acc["id"],))
     assert rows, "writer profile was not saved"
 
@@ -230,7 +232,10 @@ def test_approved_user_creates_post_and_cannot_see_admins(ctx, tokens, page: Pag
 
     admin_posts = _api("GET", "/api/linkedin/posts", admin).json()
     assert own_id not in [p["id"] for p in admin_posts]
-    assert _api("GET", f"/api/linkedin/posts/{admin_posts[0]['id']}", t).status_code == 404
+    # Archived posts leave the list, so take another owner's post from the database.
+    other_post = _db("select id::text from linkedin.posts where owner_id::text <> %s limit 1",
+                     (ctx["accounts"]["approved"]["id"],))[0][0]
+    assert _api("GET", f"/api/linkedin/posts/{other_post}", t).status_code == 404
 
     admin_chars = _api("GET", "/api/linkedin/characters", admin).json()
     assert _api("GET", f"/api/linkedin/characters/{admin_chars[0]['character_id']}",
@@ -303,6 +308,6 @@ def test_admin_users_page_suspend_and_reinstate(ctx, tokens, page: Page):
 
 def test_admin_view_unaffected(ctx, page: Page):
     posts = _api("GET", "/api/linkedin/posts", ctx["admin_token"]).json()
-    assert len(posts) == 10, len(posts)
+    assert len(posts) == ctx["admin_posts_before"], len(posts)
     _sign_in(page, os.environ["E2E_LOGIN_EMAIL"], os.environ["E2E_LOGIN_PASSWORD"], "/linkedin")
     expect(page.get_by_role("link", name="Posts")).to_be_visible(timeout=20_000)
