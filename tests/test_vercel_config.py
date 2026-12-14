@@ -59,3 +59,22 @@ def test_home_lists_showrun_and_plays_its_sample_from_this_site():
     assert "default-src 'self'" in _csp() and "media-src" not in _csp()
     proxied = {r["source"]: r["destination"] for r in CFG["rewrites"]}
     assert proxied["/showrun/:path*"] == "https://showrun-pi.vercel.app/showrun/:path*"
+
+
+def test_only_supervisor_gets_the_camera_and_webassembly():
+    assert "camera=()" in _header(CFG["headers"][0], "Permissions-Policy")
+    scoped = [e for e in CFG["headers"] if "camera=(self)" in str(e)]
+    assert [e["source"] for e in scoped] == ["/supervisor(/.*)?"]
+    assert "microphone=()" in _header(scoped[0], "Permissions-Policy")
+    csp = _header(scoped[0], "Content-Security-Policy")
+    # The people detector runs as WebAssembly in the browser; the phone's picture plays from a MediaStream.
+    assert "script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net;" in csp
+    assert "media-src 'self' blob:;" in csp
+    assert "unsafe-eval'" not in _csp() and "'unsafe-eval'" not in csp
+    assert (
+        csp.replace(" 'wasm-unsafe-eval'", "").replace(" blob:", "", 1).replace(" media-src 'self' blob:;", "")
+        == _csp()
+    )
+    proxied = {r["source"]: r["destination"] for r in CFG["rewrites"]}
+    assert proxied["/supervisor"] == "https://supervisor-beige.vercel.app/supervisor"
+    assert proxied["/supervisor/:path*"] == "https://supervisor-beige.vercel.app/supervisor/:path*"

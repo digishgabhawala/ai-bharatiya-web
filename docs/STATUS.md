@@ -1,9 +1,9 @@
 # AI Bharatiyaa: status
 
-**MVP complete on 2026-11-01; Showrun joined on 2026-11-09. Further work waits
-for real usage.**
+**MVP complete on 2026-11-01; Showrun joined on 2026-11-09; Supervisor joined on
+2026-12-14. Further work waits for real usage.**
 
-The suite (this parent site, LinkedIn Content Agent, Task Queue and Showrun) is
+The suite (this parent site, LinkedIn Content Agent, Task Queue, Showrun and Supervisor) is
 a portfolio and dogfood project, shared with a few friends. Everything below is
 a deliberate decision to wait, not something that was missed. Each item names
 what would bring it back.
@@ -29,6 +29,10 @@ The `mvp-1` git tag in each repository marks the shipped MVP.
 - Storage stays small by itself: archiving a post (by hand, or automatically
   after 30 idle days) deletes its image, replaced renders and unpicked hero
   candidates are deleted, and a daily job retries and tidies up.
+- Supervisor (demo): a phone becomes a camera that spots idle people and a
+  stopped machine, worked out on the phone itself (faces blurred), and a TV page
+  that shows the phone's picture with the analysis, ready to cast. No sign-in;
+  nothing is stored.
 
 ## Known limits, by design
 
@@ -42,6 +46,10 @@ The `mvp-1` git tag in each repository marks the shipped MVP.
   sign-in and account pages.
 - Free tiers only (Vercel, Supabase). No backups beyond what Supabase's free
   tier provides, and data may be reset.
+- Supervisor's phone → TV link is peer to peer, so the phone and the screen
+  need to be on the same Wi-Fi (no relay server). Pairing uses an 8-digit code;
+  new screens can join for 10 minutes after the phone opens "Show on TV".
+  Alerts to WhatsApp and the workflows live in the local version only.
 
 ## Deferred
 

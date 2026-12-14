@@ -8,8 +8,9 @@ This repository owns the suite homepage and, over time, the path-based product g
 - `/queue` — Task Queue
 - `/linkedin` — LinkedIn Content Agent
 - `/showrun` — Showrun
+- `/supervisor` — Supervisor (phone camera + TV view; static pages, no sign-in)
 
-Task Queue, LinkedIn Content Agent and Showrun are deployed independently and
+Task Queue, LinkedIn Content Agent, Showrun and Supervisor are deployed independently and
 mounted here through Vercel rewrites. Each product's UI and browser API are
 product-scoped (`/queue/*` + `/api/queue/*`, `/linkedin/*` + `/api/linkedin/*`,
 `/showrun/*` + `/api/showrun/*`),
