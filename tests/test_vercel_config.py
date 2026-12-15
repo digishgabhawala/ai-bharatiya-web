@@ -61,10 +61,10 @@ def test_home_lists_showrun_and_plays_its_sample_from_this_site():
     assert proxied["/showrun/:path*"] == "https://showrun-pi.vercel.app/showrun/:path*"
 
 
-def test_only_supervisor_gets_the_camera_and_webassembly():
+def test_only_waitless_gets_the_camera_and_webassembly():
     assert "camera=()" in _header(CFG["headers"][0], "Permissions-Policy")
     scoped = [e for e in CFG["headers"] if "camera=(self)" in str(e)]
-    assert [e["source"] for e in scoped] == ["/supervisor(/.*)?"]
+    assert [e["source"] for e in scoped] == ["/waitless(/.*)?"]
     assert "microphone=()" in _header(scoped[0], "Permissions-Policy")
     csp = _header(scoped[0], "Content-Security-Policy")
     # The people detector runs as WebAssembly in the browser; the phone's picture plays from a MediaStream.
@@ -76,5 +76,8 @@ def test_only_supervisor_gets_the_camera_and_webassembly():
         == _csp()
     )
     proxied = {r["source"]: r["destination"] for r in CFG["rewrites"]}
-    assert proxied["/supervisor"] == "https://supervisor-beige.vercel.app/supervisor"
-    assert proxied["/supervisor/:path*"] == "https://supervisor-beige.vercel.app/supervisor/:path*"
+    assert proxied["/waitless"] == "https://waitless-sooty.vercel.app/waitless"
+    assert proxied["/waitless/:path*"] == "https://waitless-sooty.vercel.app/waitless/:path*"
+    assert proxied["/api/waitless/:path*"] == "https://waitless-sooty.vercel.app/api/waitless/:path*"
+    moved = {r["source"]: r for r in CFG["redirects"]}
+    assert moved["/supervisor"]["destination"] == "/waitless" and moved["/supervisor"]["permanent"]

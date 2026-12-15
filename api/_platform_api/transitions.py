@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-APPS = ("linkedin", "queue", "showrun")
+APPS = ("linkedin", "queue", "showrun", "waitless")
 _RULES = {"approve": ({"pending", "rejected"}, "approved"),
           "reject": ({"pending"}, "rejected"),
           "suspend": ({"approved"}, "suspended"),

@@ -52,12 +52,16 @@
       "destination": "https://showrun-pi.vercel.app/api/showrun/:path*"
     },
     {
-      "source": "/supervisor",
-      "destination": "https://supervisor-beige.vercel.app/supervisor"
+      "source": "/waitless",
+      "destination": "https://waitless-sooty.vercel.app/waitless"
     },
     {
-      "source": "/supervisor/:path*",
-      "destination": "https://supervisor-beige.vercel.app/supervisor/:path*"
+      "source": "/waitless/:path*",
+      "destination": "https://waitless-sooty.vercel.app/waitless/:path*"
+    },
+    {
+      "source": "/api/waitless/:path*",
+      "destination": "https://waitless-sooty.vercel.app/api/waitless/:path*"
     }
   ],
   "headers": [
@@ -100,7 +104,7 @@
       ]
     },
     {
-      "source": "/supervisor(/.*)?",
+      "source": "/waitless(/.*)?",
       "headers": [
         {
           "key": "Permissions-Policy",
@@ -111,6 +115,18 @@
           "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; media-src 'self' blob:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/supervisor",
+      "destination": "/waitless",
+      "permanent": true
+    },
+    {
+      "source": "/supervisor/:path*",
+      "destination": "/waitless/:path*",
+      "permanent": true
     }
   ]
 }

@@ -1,9 +1,9 @@
 # AI Bharatiyaa: status
 
-**MVP complete on 2026-11-01; Showrun joined on 2026-11-09; Supervisor joined on
-2026-12-14. Further work waits for real usage.**
+**MVP complete on 2026-11-01; Showrun joined on 2026-11-09; Waitless (first called
+Supervisor) joined on 2026-12-14. Further work waits for real usage.**
 
-The suite (this parent site, LinkedIn Content Agent, Task Queue, Showrun and Supervisor) is
+The suite (this parent site, LinkedIn Content Agent, Task Queue, Showrun and Waitless) is
 a portfolio and dogfood project, shared with a few friends. Everything below is
 a deliberate decision to wait, not something that was missed. Each item names
 what would bring it back.
@@ -29,10 +29,11 @@ The `mvp-1` git tag in each repository marks the shipped MVP.
 - Storage stays small by itself: archiving a post (by hand, or automatically
   after 30 idle days) deletes its image, replaced renders and unpicked hero
   candidates are deleted, and a daily job retries and tidies up.
-- Supervisor (demo): a phone becomes a camera that spots idle people and a
-  stopped machine, worked out on the phone itself (faces blurred), and a TV page
-  that shows the phone's picture with the analysis, ready to cast. No sign-in;
-  nothing is stored.
+- Waitless: a dashboard that watches cameras (sample clips, phones, the
+  laptop's camera) with five workflows (machine stopped, waiting for work,
+  counter unattended, queue, daily report), today's waiting time and cost, and
+  WhatsApp alerts. A TV view for casting. A no-sign-in quick try (one phone and a
+  TV, worked out on the phone) stays at /waitless/camera.
 
 ## Known limits, by design
 
@@ -46,10 +47,12 @@ The `mvp-1` git tag in each repository marks the shipped MVP.
   sign-in and account pages.
 - Free tiers only (Vercel, Supabase). No backups beyond what Supabase's free
   tier provides, and data may be reset.
-- Supervisor's phone → TV link is peer to peer, so the phone and the screen
-  need to be on the same Wi-Fi (no relay server). Pairing uses an 8-digit code;
-  new screens can join for 10 minutes after the phone opens "Show on TV".
-  Alerts to WhatsApp and the workflows live in the local version only.
+- Waitless analyses cameras in the browser of the one dashboard tab that
+  "watches", so alerts only happen while that tab is open and visible. Phone
+  pictures go peer to peer (no relay server), so the phone and the watching
+  computer should be on the same Wi-Fi. WhatsApp messages are sent by a helper on
+  the owner's Mac through Task Queue, from the owner's account only; for other
+  users they show in the app. CCTV recorders (RTSP) need the local version.
 
 ## Deferred
 
